@@ -1,5 +1,8 @@
 # Python Security Log Analyzer
+[![Python Security Pipeline](https://github.com/bwill527/python-security-log-analyzer/actions/workflows/python-security.yml/badge.svg)](https://github.com/bwill527/python-security-log-analyzer/actions/workflows/python-security.yml)
+## Security Operations Dashboard
 
+![Python Security Log Analyzer Dashboard](images/dashboard.png)
 ## Project Overview
 
 A Python-based cybersecurity application designed to
