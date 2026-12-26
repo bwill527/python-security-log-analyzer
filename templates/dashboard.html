@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security Log Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header>
+        <h1>Security Operations Dashboard</h1>
+        <p>Python Security Log Analyzer | DevSecOps Lab</p>
+    </header>
+
+    <main>
+
+
+    <div class="report-actions">
+        <a href="{{ url_for('download_report') }}"
+           class="download-btn">
+            Download Security Report
+        </a>
+    </div>
+
+    <section class="metrics">
+            <div class="card">
+                <h2>Total Events</h2>
+                <p>{{ results.total_events }}</p>
+            </div>
+
+            <div class="card success">
+                <h2>Successful Events</h2>
+                <p>{{ results.successful_events }}</p>
+            </div>
+
+            <div class="card danger">
+                <h2>Failed Logins</h2>
+                <p>{{ results.failed_logins }}</p>
+            </div>
+
+            <div class="card warning">
+                <h2>Suspicious IPs</h2>
+                <p>{{ results.suspicious_ips | length }}</p>
+            </div>
+        </section>
+
+        <section class="panel">
+    <h2>Security Event Analysis</h2>
+    {{ chart_html | safe }}
+</section>
+        <section class="panel">
+            <section class="panel">
+    <h2>Failed Login Attempts by IP</h2>
+    {{ ip_chart_html | safe }}
+</section>
+            <h2>Suspicious Activity</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>IP Address</th>
+                        <th>Failed Attempts</th>
+                        <th>Classification</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for ip, attempts in results.suspicious_ips.items() %}
+                    <tr>
+                        <td>{{ ip }}</td>
+                        <td>{{ attempts }}</td>
+                        <td>Potential Brute Force</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="3">No suspicious activity detected.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <footer>
+        <p>Developed by Brandon Williams</p>
+        <p>Simulated Security Data | Educational Project</p>
+    </footer>
+
+</body>
+</html>

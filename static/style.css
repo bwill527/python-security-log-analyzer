@@ -1,0 +1,135 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    color: #e2e8f0;
+}
+
+header {
+    background: #1e293b;
+    padding: 25px;
+    text-align: center;
+    border-bottom: 3px solid #38bdf8;
+}
+
+header h1 {
+    color: #38bdf8;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #94a3b8;
+}
+
+main {
+    max-width: 1200px;
+    margin: auto;
+    padding: 30px;
+}
+
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: #1e293b;
+    padding: 25px;
+    border-radius: 12px;
+    border-left: 5px solid #38bdf8;
+    text-align: center;
+}
+
+.card h2 {
+    font-size: 17px;
+    color: #cbd5e1;
+}
+
+.card p {
+    font-size: 42px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.success {
+    border-left-color: #22c55e;
+    color: #22c55e;
+}
+
+.danger {
+    border-left-color: #ef4444;
+    color: #ef4444;
+}
+
+.warning {
+    border-left-color: #f59e0b;
+    color: #f59e0b;
+}
+
+.panel {
+    background: #1e293b;
+    padding: 25px;
+    margin-top: 30px;
+    border-radius: 12px;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #334155;
+}
+
+th {
+    color: #38bdf8;
+}
+
+tbody tr:hover {
+    background: #334155;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    main {
+        padding: 15px;
+    }
+
+    header h1 {
+        font-size: 24px;
+    }
+}
+.report-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 20px;
+}
+
+.download-btn {
+    background: #38bdf8;
+    color: #0f172a;
+    padding: 12px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    display: inline-block;
+}
+
+.download-btn:hover {
+    background: #0ea5e9;
+}
